@@ -1,0 +1,36 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1320);--ink:light-dark(#10162b,#f2f4fb);--sua:light-dark(#545c75,#aab2cb);--azul:#1b3fd6;--ama:#ffe11a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "M PLUS 2",system-ui,sans-serif}
+.in{max-width:1280px;margin:auto;padding-inline:max(16px,3vw)}
+h1,h2,h3{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1.1}
+header{background:var(--azul);color:#fff;padding-block:36px 0}
+h1{font-size:clamp(34px,7vw,60px);margin:0}header p{margin:8px 0 0;font-size:18px}
+h2{font-size:28px;margin:36px 0 16px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:32px 24px}
+main{padding-bottom:64px}
+.ficha{display:block;color:inherit;text-decoration:none;border-radius:10px}
+.ficha img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:10px;background:#8883}
+h3{font-size:22px;margin:12px 0 4px;overflow-wrap:anywhere}
+.ficha p{margin:0;max-width:48ch}.ficha .nota{color:var(--sua);font-size:14px;margin-top:4px}
+.parado img{filter:grayscale(1);opacity:.6}.parado .nota{color:light-dark(#a80020,#ff8b9c);font-weight:600}
+a.ficha:focus-visible{outline:4px solid var(--ama);outline-offset:4px;box-shadow:0 0 0 4px var(--ink)}
+@media(hover:hover){a.ficha:hover img{outline:5px solid var(--azul)}a.ficha:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}}
+
+/* Los mejores: siguen sobre el azul de la cabecera, en grande; el primero ocupa todo el ancho, y el último también si se queda solo en su fila */
+.mejores{background:var(--azul);color:#fff;padding-bottom:48px}
+.mejores h2{color:var(--ama);font-size:clamp(28px,4vw,38px);margin:0;padding-block:32px 18px}
+.mejores ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}
+.mejores h3{font-size:clamp(28px,3.4vw,38px);margin:16px 0 6px}
+.mejores p{font-size:18px}.mejores .ficha .nota{color:#d5ddff;font-size:15px}
+.mejores li:is(:first-child,:last-child:nth-child(even)){grid-column:1/-1}
+.mejores li:is(:first-child,:last-child:nth-child(even)) .ficha{display:grid;grid-template-columns:3fr 2fr;gap:32px;align-items:center}
+.mejores li:is(:first-child,:last-child:nth-child(even)) h3{font-size:clamp(32px,4.6vw,56px);margin-top:0}
+.jugar{display:inline-block;margin-top:16px;padding:9px 26px;border-radius:8px;background:var(--ama);color:#10162b;font-weight:800;font-size:18px}
+@media(hover:hover){.mejores a.ficha:hover img{outline-color:var(--ama)}}
+@media(max-width:760px){.mejores ul,.mejores li:is(:first-child,:last-child:nth-child(even)) .ficha{grid-template-columns:minmax(0,1fr)}.mejores li:is(:first-child,:last-child:nth-child(even)) .ficha{gap:16px}}
+/* Conceptos fracasados: pequeños y apagados */
+.fracasos{margin-top:56px}.fracasos h2{font-size:22px;margin-bottom:4px;color:var(--sua)}.fracasos>p{margin:0 0 16px;color:var(--sua)}
+.fracasos ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),270px));gap:24px}
+.fracasos h3{font-size:17px}.fracasos .ficha p{font-size:14px}
+.fracasos a.ficha img{filter:saturate(.35);opacity:.8}
+@media(max-width:560px){.fracasos ul{grid-template-columns:minmax(0,1fr)}.fracasos .ficha{display:grid;grid-template-columns:112px 1fr;gap:14px}.fracasos h3{margin-top:0}}
